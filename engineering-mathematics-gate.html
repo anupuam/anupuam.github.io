@@ -54,7 +54,7 @@
 </nav>
 <main class="page-content">
 <section class="hero book-hero" aria-labelledby="book-title">
-<a class="book-cover-link" href="books/engineering-mathematics-gate.pdf" aria-label="Read the draft PDF of Engineering Mathematics for GATE"><img class="book-cover" src="books/engineering-mathematics-gate-cover.png" width="600" height="849" alt="Title page of Engineering Mathematics for GATE: Exclusive Theory and Practice Sets, by Dr Anupam Yadav, with a DRAFT watermark"></a>
+<a class="book-cover-link" data-book-download href="https://github.com/anupuam/anupuam.github.io/releases/download/gate-draft-15e4e8c1e679a4ad/engineering-mathematics-gate.pdf" aria-label="Read the draft PDF of Engineering Mathematics for GATE"><img class="book-cover" src="books/engineering-mathematics-gate-cover.png" width="600" height="849" alt="Title page of Engineering Mathematics for GATE: Exclusive Theory and Practice Sets, by Dr Anupam Yadav, with a DRAFT watermark"></a>
 <div class="book-hero-text">
 <span class="draft-label">Uncorrected Draft</span>
 <h1 class="book-title" id="book-title">Engineering Mathematics for GATE:<span class="book-subtitle">Exclusive Theory and Practice Sets</span></h1>
@@ -67,9 +67,11 @@
 </section>
 <section class="card book-copy" aria-labelledby="read-title">
 <h2 class="section-title" id="read-title">Read the Draft</h2>
-<p id="pdf-status" role="status">Draft PDF coming soon.</p>
-<a id="pdf-download" class="book-action" href="books/engineering-mathematics-gate.pdf" hidden>Read / download draft PDF</a>
-<noscript><p><a href="books/engineering-mathematics-gate.pdf">Open the draft PDF</a> (available once uploaded).</p></noscript>
+<p id="pdf-status" role="status">The uncorrected draft is available as a PDF.</p>
+<a id="pdf-download" class="book-action" data-book-download href="https://github.com/anupuam/anupuam.github.io/releases/download/gate-draft-15e4e8c1e679a4ad/engineering-mathematics-gate.pdf">Download draft PDF</a>
+<p id="download-count" role="status">Loading download count…</p>
+<p style="font-size:.85rem;color:#555;">Counts downloads through this page’s GitHub Release links from 28 November 2026 onward, across draft versions. Repeat downloads may be included; earlier downloads and direct PDF views are excluded.</p>
+<noscript><p>Enable JavaScript to see the download count. <a data-book-download href="https://github.com/anupuam/anupuam.github.io/releases/download/gate-draft-15e4e8c1e679a4ad/engineering-mathematics-gate.pdf">Open the draft PDF</a>.</p></noscript>
 </section>
 <section class="card book-copy" aria-labelledby="feedback-title">
 <h2 class="section-title" id="feedback-title">Corrections and suggestions</h2>
@@ -82,13 +84,39 @@
     <p><a href="https://github.com/anupuam">GitHub</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/anupuam/">LinkedIn</a></p>
 </footer>
 <script>
-fetch('books/engineering-mathematics-gate.pdf', {method:'HEAD', cache:'no-store'})
-.then(function(response) {
-  if (response.ok && /application\/pdf/i.test(response.headers.get('content-type') || '')) {
-    document.getElementById('pdf-status').textContent = 'The uncorrected draft is available as a PDF.';
-    document.getElementById('pdf-download').hidden = false;
+(async function () {
+  const counter = document.getElementById('download-count');
+  const links = document.querySelectorAll('[data-book-download]');
+  const endpoint = 'https://api.github.com/repos/anupuam/anupuam.github.io/releases?per_page=100&page=';
+  try {
+    let releases = [];
+    for (let page = 1; ; page++) {
+      const response = await fetch(endpoint + page, {headers: {'Accept': 'application/vnd.github+json'}});
+      if (!response.ok) throw new Error('Download statistics unavailable');
+      const batch = await response.json();
+      if (!Array.isArray(batch)) throw new Error('Invalid release data');
+      releases = releases.concat(batch);
+      if (batch.length < 100) break;
+    }
+    const versions = releases
+      .filter(function (release) { return !release.draft && release.tag_name.startsWith('gate-draft-'); })
+      .map(function (release) {
+        return {date: release.published_at, asset: release.assets.find(function (asset) {
+          return asset.name === 'engineering-mathematics-gate.pdf' && asset.state === 'uploaded';
+        })};
+      }).filter(function (version) { return version.asset; })
+      .sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
+    if (!versions.length) throw new Error('No tracked PDF available');
+    const total = versions.reduce(function (sum, version) { return sum + version.asset.download_count; }, 0);
+    counter.textContent = 'Recorded downloads: ' + total.toLocaleString();
+    const url = versions[0].asset.browser_download_url;
+    if (url.startsWith('https://github.com/anupuam/anupuam.github.io/releases/download/')) {
+      links.forEach(function (link) { link.href = url; });
+    }
+  } catch (error) {
+    counter.textContent = 'Download count is temporarily unavailable. You can still download the draft.';
   }
-}).catch(function() {});
+})();
 </script>
 </body>
 </html>
