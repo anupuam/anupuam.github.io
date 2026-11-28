@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engineering Mathematics for GATE: Exclusive Theory and Practice Sets | Dr Anupam Yadav</title>
+<meta name="description" content="Uncorrected draft of Engineering Mathematics for GATE: Exclusive Theory and Practice Sets by Dr Anupam Yadav.">
+<link rel="stylesheet" href="style.css">
+<style>
+.book-title{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.25;margin:16px 0}
+.book-subtitle{display:block;font-size:.65em;margin-top:12px;font-weight:400}
+.draft-label{display:inline-block;padding:6px 14px;border-radius:20px;background:#ffdd57;color:#003366;font-weight:600}
+.book-action{display:inline-block;background:#005aaa;color:white;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:600}
+.book-action:hover{background:#003366}
+.book-action:focus-visible{outline:3px solid #b47700;outline-offset:4px}
+.book-notice{border-left:5px solid #c28a00}
+.book-copy{line-height:1.8}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+    <div class="header-container">
+        <img src="SSM02790.JPG" alt="Dr Anupam Yadav" class="profile-image">
+        <div class="header-text">
+            <h1>Dr Anupam Yadav</h1>
+            <h2>Associate Professor &amp; Head, Department of Mathematics &amp; Computing</h2>
+            <h2>Dr BR Ambedkar National Institute of Technology Jalandhar</h2>
+            <div class="header-links">
+                <a href="mailto:anupam@nitj.ac.in">✉ anupam@nitj.ac.in</a>
+                <a href="tel:+919627273447">📞 +91-9627273447</a>
+                <a href="https://github.com/anupuam" target="_blank">⌥ GitHub</a>
+                <a href="https://www.linkedin.com/in/anupuam/" target="_blank">in LinkedIn</a>
+            </div>
+        </div>
+        <img src="Logo_of_NIT_Jalandhar.png" alt="NIT Jalandhar Logo" class="logo">
+    </div>
+</header>
+<nav>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="interactive-lectures.html">Interactive Lectures</a></li>
+    <li><a href="engineering-mathematics-gate.html" class="active">Book Draft</a></li>
+    </ul>
+</nav>
+<main class="page-content">
+<section class="hero" aria-labelledby="book-title">
+<span class="draft-label">Uncorrected Draft</span>
+<h1 class="book-title" id="book-title">Engineering Mathematics for GATE:<span class="book-subtitle">Exclusive Theory and Practice Sets</span></h1>
+<p>Dr Anupam Yadav</p>
+</section>
+<section class="card book-notice book-copy" aria-labelledby="notice-title">
+<h2 class="section-title" id="notice-title">About this draft</h2>
+<p>This preliminary manuscript may contain typographical, mathematical, or editorial errors and is subject to revision. Corrections and suggestions are welcome.</p>
+</section>
+<section class="card book-copy" aria-labelledby="read-title">
+<h2 class="section-title" id="read-title">Read the book</h2>
+<p id="pdf-status" role="status">Draft PDF coming soon.</p>
+<a id="pdf-download" class="book-action" href="books/engineering-mathematics-gate.pdf" hidden>Read / download draft PDF</a>
+<noscript><p><a href="books/engineering-mathematics-gate.pdf">Open the draft PDF</a> (available once uploaded).</p></noscript>
+</section>
+<section class="card book-copy" aria-labelledby="feedback-title">
+<h2 class="section-title" id="feedback-title">Corrections and suggestions</h2>
+<p>Please include the chapter, page number, and question or equation number, along with your suggested correction.</p>
+<a href="mailto:anupam@nitj.ac.in?subject=Engineering%20Mathematics%20for%20GATE%20%E2%80%94%20Feedback">Send feedback by email →</a>
+</section>
+</main>
+<footer>
+    <p>Dr Anupam Yadav &nbsp;|&nbsp; <a href="mailto:anupam@nitj.ac.in">anupam@nitj.ac.in</a> &nbsp;|&nbsp; Department of Mathematics &amp; Computing, NIT Jalandhar</p>
+    <p><a href="https://github.com/anupuam">GitHub</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/anupuam/">LinkedIn</a></p>
+</footer>
+<script>
+fetch('books/engineering-mathematics-gate.pdf', {method:'HEAD', cache:'no-store'})
+.then(function(response) {
+  if (response.ok && /application\/pdf/i.test(response.headers.get('content-type') || '')) {
+    document.getElementById('pdf-status').textContent = 'The uncorrected draft is available as a PDF.';
+    document.getElementById('pdf-download').hidden = false;
+  }
+}).catch(function() {});
+</script>
+</body>
+</html>
