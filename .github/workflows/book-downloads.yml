@@ -1,0 +1,34 @@
+name: Track book PDF downloads
+on:
+  push:
+    branches: [main]
+    paths:
+      - books/engineering-mathematics-gate.pdf
+      - .github/workflows/book-downloads.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: book-download-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish a versioned PDF for download counting
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          book_file="books/engineering-mathematics-gate.pdf"
+          test -s "$book_file"
+          book_hash=$(sha256sum "$book_file" | cut -c1-16)
+          book_tag="gate-draft-$book_hash"
+          if gh release view "$book_tag" >/dev/null 2>&1; then
+            echo "This PDF version already has a tracked release; preserving its download count."
+          else
+            gh release create "$book_tag" "$book_file" --target "$GITHUB_SHA" --prerelease --latest=false --title "Engineering Mathematics for GATE — Uncorrected Draft" --notes "Free uncorrected draft for reading and feedback. Not for sale. Download counts begin with this release; they do not include earlier downloads or direct GitHub Pages PDF views."
+          fi
