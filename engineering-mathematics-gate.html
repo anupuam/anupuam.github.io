@@ -15,6 +15,12 @@
 .book-action:focus-visible{outline:3px solid #b47700;outline-offset:4px}
 .book-notice{border-left:5px solid #c28a00}
 .book-copy{line-height:1.8}
+.book-hero{display:flex;align-items:center;gap:32px}
+.book-hero-text{flex:1;min-width:0}
+.book-cover-link{display:block;flex:0 0 210px;max-width:100%;border-radius:4px}
+.book-cover{display:block;width:210px;max-width:100%;height:auto;border-radius:4px;box-shadow:0 12px 28px rgba(0,0,0,.3)}
+.book-cover-link:focus-visible{outline:3px solid #ffdd57;outline-offset:6px}
+@media(max-width:680px){.book-hero{flex-direction:column;align-items:flex-start}.book-cover-link{flex-basis:auto;align-self:center}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -47,10 +53,13 @@
     </ul>
 </nav>
 <main class="page-content">
-<section class="hero" aria-labelledby="book-title">
+<section class="hero book-hero" aria-labelledby="book-title">
+<a class="book-cover-link" href="books/engineering-mathematics-gate.pdf" aria-label="Read the draft PDF of Engineering Mathematics for GATE"><img class="book-cover" src="books/engineering-mathematics-gate-cover.png" width="600" height="849" alt="Title page of Engineering Mathematics for GATE: Exclusive Theory and Practice Sets, by Dr Anupam Yadav, with a DRAFT watermark"></a>
+<div class="book-hero-text">
 <span class="draft-label">Uncorrected Draft</span>
 <h1 class="book-title" id="book-title">Engineering Mathematics for GATE:<span class="book-subtitle">Exclusive Theory and Practice Sets</span></h1>
 <p>Dr Anupam Yadav</p>
+</div>
 </section>
 <section class="card book-notice book-copy" aria-labelledby="notice-title">
 <h2 class="section-title" id="notice-title">About this draft</h2>
