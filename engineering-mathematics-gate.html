@@ -69,6 +69,8 @@
 <h2 class="section-title" id="read-title">Read the Draft</h2>
 <p id="pdf-status" role="status">The uncorrected draft is available as a PDF.</p>
 <a id="pdf-download" class="book-action" data-book-download href="https://github.com/anupuam/anupuam.github.io/releases/download/gate-draft-15e4e8c1e679a4ad/engineering-mathematics-gate.pdf">Download draft PDF</a>
+<p id="download-count" role="status" style="font-weight:600;color:#003366;">Loading download count…</p>
+<p style="font-size:.85rem;color:#555;">Recorded downloads since 28 November 2026. Repeat downloads may be included; earlier downloads and direct PDF views are excluded.</p>
 <noscript><p><a data-book-download href="https://github.com/anupuam/anupuam.github.io/releases/download/gate-draft-15e4e8c1e679a4ad/engineering-mathematics-gate.pdf">Open the draft PDF</a>.</p></noscript>
 </section>
 <section class="card book-copy" aria-labelledby="feedback-title">
@@ -83,12 +85,13 @@
 </footer>
 <script>
 (async function () {
+  const counter = document.getElementById('download-count');
   const links = document.querySelectorAll('[data-book-download]');
   const endpoint = 'https://api.github.com/repos/anupuam/anupuam.github.io/releases?per_page=100&page=';
   try {
     let releases = [];
     for (let page = 1; ; page++) {
-      const response = await fetch(endpoint + page, {headers: {'Accept': 'application/vnd.github+json'}});
+      const response = await fetch(endpoint + page, {cache: 'no-store', headers: {'Accept': 'application/vnd.github+json'}});
       if (!response.ok) throw new Error('Download statistics unavailable');
       const batch = await response.json();
       if (!Array.isArray(batch)) throw new Error('Invalid release data');
@@ -104,12 +107,14 @@
       }).filter(function (version) { return version.asset; })
       .sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
     if (!versions.length) throw new Error('No tracked PDF available');
+    const total = versions.reduce(function (sum, version) { return sum + version.asset.download_count; }, 0);
+    counter.textContent = 'Recorded downloads: ' + total.toLocaleString();
     const url = versions[0].asset.browser_download_url;
     if (url.startsWith('https://github.com/anupuam/anupuam.github.io/releases/download/')) {
       links.forEach(function (link) { link.href = url; });
     }
   } catch (error) {
-    // Keep the existing tracked release links if the API is unavailable.
+    counter.textContent = 'Download count is temporarily unavailable. You can still download the draft.';
   }
 })();
 </script>
