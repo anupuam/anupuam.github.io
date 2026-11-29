@@ -78,6 +78,16 @@
 <p>Please include the chapter, page number, and question or equation number, along with your suggested correction.</p>
 <a href="mailto:anupam@nitj.ac.in?subject=Engineering%20Mathematics%20for%20GATE%20%E2%80%94%20Feedback">Send feedback by email →</a>
 </section>
+<section class="card book-copy" id="reader-comments" aria-labelledby="comments-title">
+<h2 class="section-title" id="comments-title">Reader comments</h2>
+<p>Share your experience with the draft, ask a question, or suggest a correction.</p>
+<p><a class="book-action" href="https://github.com/anupuam/anupuam.github.io/issues/7#new_comment_field" target="_blank" rel="noopener noreferrer">Leave a comment on GitHub ↗</a></p>
+<p style="font-size:.9rem;color:#555;">A GitHub account is required to post. Comments are public. For corrections, please include the chapter and page number.</p>
+<p id="comments-status" role="status">Loading reader comments…</p>
+<div id="comments-list"></div>
+<p><a href="https://github.com/anupuam/anupuam.github.io/issues/7" target="_blank" rel="noopener noreferrer">View all comments and replies on GitHub ↗</a></p>
+<noscript><p>Read and post comments using the GitHub link above.</p></noscript>
+</section>
 </main>
 <footer>
     <p>Dr Anupam Yadav &nbsp;|&nbsp; <a href="mailto:anupam@nitj.ac.in">anupam@nitj.ac.in</a> &nbsp;|&nbsp; Department of Mathematics &amp; Computing, NIT Jalandhar</p>
@@ -115,6 +125,38 @@
     }
   } catch (error) {
     counter.textContent = 'Download count is temporarily unavailable. You can still download the draft.';
+  }
+})();
+</script>
+<script>
+(async function () {
+  const status = document.getElementById('comments-status');
+  const list = document.getElementById('comments-list');
+  try {
+    const response = await fetch('https://api.github.com/repos/anupuam/anupuam.github.io/issues/7/comments?per_page=100', {cache:'no-store', headers:{Accept:'application/vnd.github+json'}});
+    if (!response.ok) throw new Error('Comments unavailable');
+    const comments = await response.json();
+    if (!Array.isArray(comments)) throw new Error('Invalid comments');
+    status.textContent = comments.length ? 'Reader feedback (oldest first)' : 'No comments yet. Be the first to share your feedback.';
+    comments.forEach(function (comment) {
+      const article = document.createElement('article');
+      article.style.cssText = 'border-top:1px solid #e0e6ee;padding:18px 0;overflow-wrap:anywhere;';
+      const heading = document.createElement('h3');
+      heading.style.cssText = 'font-size:1rem;margin:0 0 6px;color:#003366;';
+      heading.textContent = comment.user ? comment.user.login : 'GitHub reader';
+      const date = document.createElement('time');
+      date.dateTime = comment.created_at;
+      date.textContent = new Date(comment.created_at).toLocaleDateString();
+      date.style.cssText = 'font-size:.85rem;color:#666;';
+      const body = document.createElement('p');
+      body.style.whiteSpace = 'pre-wrap';
+      body.textContent = comment.body || '';
+      article.append(heading, date, body);
+      list.appendChild(article);
+    });
+    if (comments.length === 100) status.textContent = 'Showing the first 100 comments. View the full discussion on GitHub.';
+  } catch (error) {
+    status.textContent = 'Comments cannot be loaded here right now. You can still read and post them on GitHub.';
   }
 })();
 </script>
