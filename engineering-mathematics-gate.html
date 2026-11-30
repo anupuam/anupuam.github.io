@@ -20,7 +20,15 @@
 .book-cover-link{display:block;flex:0 0 210px;max-width:100%;border-radius:4px}
 .book-cover{display:block;width:210px;max-width:100%;height:auto;border-radius:4px;box-shadow:0 12px 28px rgba(0,0,0,.3)}
 .book-cover-link:focus-visible{outline:3px solid #ffdd57;outline-offset:6px}
-@media(max-width:680px){.book-hero{flex-direction:column;align-items:flex-start}.book-cover-link{flex-basis:auto;align-self:center}}
+.book-hero{position:relative}
+.practice-side{flex:0 0 190px;align-self:flex-start;display:flex;flex-direction:column;align-items:stretch;gap:10px;background:#fff;color:#003366;border-radius:8px;padding:14px;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.practice-side h2{margin:0;font-size:1rem;color:#003366}
+.practice-side .book-action{text-align:center;padding:10px 12px;font-size:.95rem}
+.practice-side small{font-size:.7rem;line-height:1.4;color:#555}
+.new-badge{align-self:flex-start;background:#d62828;color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.08em;padding:3px 10px;border-radius:12px;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.new-badge{animation:none}}
+@media(max-width:680px){.book-hero{flex-direction:column;align-items:flex-start}.book-cover-link{flex-basis:auto;align-self:center}.practice-side{flex-basis:auto;align-self:stretch}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -60,6 +68,12 @@
 <h1 class="book-title" id="book-title">Engineering Mathematics for GATE:<span class="book-subtitle">Exclusive Theory and Practice Sets</span></h1>
 <p>Dr Anupam Yadav</p>
 </div>
+<aside class="practice-side" aria-labelledby="practice-title">
+<span class="new-badge">NEW</span>
+<h2 id="practice-title">Practice Problems</h2>
+<a class="book-action" href="books/Chapter_1_Interactive_Preview.html">Chapter 1 · Matrix Lab</a>
+<small>© Dr Anupam Yadav. All rights reserved. For personal study only; copying or redistribution without written permission is not permitted.</small>
+</aside>
 </section>
 <section class="card book-notice book-copy" aria-labelledby="notice-title">
 <h2 class="section-title" id="notice-title">About this draft</h2>
@@ -72,14 +86,6 @@
 <p id="download-count" role="status" style="font-weight:600;color:#003366;">Loading download count…</p>
 <p style="font-size:.85rem;color:#555;">Recorded downloads since 28 November 2026. Repeat downloads may be included; earlier downloads and direct PDF views are excluded.</p>
 <noscript><p><a data-book-download href="https://github.com/anupuam/anupuam.github.io/releases/download/gate-draft-15e4e8c1e679a4ad/engineering-mathematics-gate.pdf">Open the draft PDF</a>.</p></noscript>
-</section>
-<section class="card book-copy" aria-labelledby="chapters-title">
-<h2 class="section-title" id="chapters-title">Practice Problems</h2>
-<p>Interactive practice sets for each chapter to reinforce your understanding:</p>
-<ul style="line-height:1.9;">
-<li><a href="books/Chapter_1_Interactive_Preview.html">Chapter 1 · Matrix Lab – Interactive Problems</a></li>
-</ul>
-<p style="font-size:.85rem;color:#555;">© Dr Anupam Yadav. All rights reserved. The practice problems are provided for personal study only; copying, redistribution, or republishing them without written permission is not permitted.</p>
 </section>
 <section class="card book-copy" aria-labelledby="feedback-title">
 <h2 class="section-title" id="feedback-title">Corrections and suggestions</h2>
